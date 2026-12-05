@@ -1,32 +1,74 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <!-- Required meta tags -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
     <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" >
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
 
-    <title>Hello, world!</title>
+    <title>Expenses</title>
+    <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
 <body>
-<div class="container">
-    <div class="row">
-        <div class="col-12">
-            <h1><strong th:text="${#numbers.formatDecimal(totalExpense, 1, 'COMMA', 2, 'POINT')}"></strong></h1>
-            <table class="table">
-                <tr th:each="e : ${expenses}">
-                    <td th:text="${e.description}"></td>
-                    <td th:text="${#numbers.formatDecimal(e.amount, 1, 'COMMA', 2, 'POINT')}"></td>
-                </tr>
-            </table>
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-md-11">
 
-            <p th:if="${#lists.isEmpty(expenses)}">No expenses yet.</p>
+            <!-- Summary Header -->
+            <div class="summary-banner p-4 mb-4 d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="text-uppercase small" style="opacity: 0.8; letter-spacing: 0.06em;">Total Expense</div>
+                    <h1 class="mb-0 mt-1 font-weight-bold">
+                        <strong th:text="${#numbers.formatDecimal(totalExpense, 1, 'COMMA', 2, 'POINT')}">0.00</strong>
+                    </h1>
+                </div>
+                <span class="badge badge-light px-3 py-2" style="border-radius: 20px; font-size: 0.85rem;">
+                    <span th:text="${#lists.size(expenses)}">0</span> items
+                </span>
+            </div>
+
+            <!-- Expenses Table Card -->
+            <div class="card expense-card bg-white">
+                <div class="card-body p-0">
+                    <div class="table-responsive" th:unless="${#lists.isEmpty(expenses)}">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                            <tr>
+                                <th class="py-3 pl-4" style="width: 60px;">#</th>
+                                <th class="py-3">Description</th>
+                                <th class="py-3 pr-4 text-right" style="width: 180px;">Amount</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="e, iterStat : ${expenses}">
+                                <td class="py-3 pl-4 text-muted" th:text="${iterStat.count}">1</td>
+                                <td class="py-3" th:text="${e.description}">Sample item</td>
+                                <td class="py-3 pr-4 text-right amount-col text-dark"
+                                    th:text="${#numbers.formatDecimal(e.amount, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                            </tr>
+                            </tbody>
+                            <tfoot>
+                            <tr class="bg-light">
+                                <td colspan="2" class="py-3 pl-4 font-weight-bold text-secondary">Total</td>
+                                <td class="py-3 pr-4 text-right font-weight-bold text-primary amount-col"
+                                    th:text="${#numbers.formatDecimal(totalExpense, 1, 'COMMA', 2, 'POINT')}">0.00</td>
+                            </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div class="text-center py-5 px-3" th:if="${#lists.isEmpty(expenses)}">
+                        <p class="text-muted mb-0">No expenses yet.</p>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 </div>
-
 
 <!-- jQuery first, then Popper.js, then Bootstrap JS -->
 <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>

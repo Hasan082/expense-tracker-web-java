@@ -56,3 +56,12 @@ body {
 .custom-btn-bg{
     background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
 }
+
+.icon-design {
+    line-height: 0;
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

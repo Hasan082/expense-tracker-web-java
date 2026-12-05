@@ -58,7 +58,7 @@ public class ExpenseController {
     public String UpdateExpensePage(@PathVariable("id") long id, @ModelAttribute("expense") Expense expense) {
         Expense existingExpense = expenseService.getExpenseById(id);
         existingExpense.setAmount(expense.getAmount());
-        existingExpense.setDescription(existingExpense.getDescription());
+        existingExpense.setDescription(expense.getDescription());
         expenseService.saveExpense(existingExpense);
         return "redirect:/";
     }

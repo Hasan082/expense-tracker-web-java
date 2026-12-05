@@ -23,9 +23,7 @@
                 </div>
 
                 <div class="card-body p-4">
-                    <form th:action="@{/update-expense/{id}(id=${expense.id})}" th:object="${expense}" method="post">
-                        <!-- Keep ID on submit so JPA updates the existing row -->
-                        <input type="hidden" th:field="*{id}">
+                    <form th:action="@{/update-expense/{id}(id=${expenseId})}" th:object="${expense}" method="post">
 
                         <div class="form-group">
                             <label for="description" class="font-weight-bold">Description</label>

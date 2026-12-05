@@ -14,8 +14,15 @@
 <div class="container">
     <div class="row">
         <div class="col-12">
-            <h1 th:text="${expenses}">0.00</h1>
-            <h1 th:text="${totalExpense}">0.00</h1>
+            <h1><strong th:text="${#numbers.formatDecimal(totalExpense, 1, 'COMMA', 2, 'POINT')}"></strong></h1>
+            <table class="table">
+                <tr th:each="e : ${expenses}">
+                    <td th:text="${e.description}"></td>
+                    <td th:text="${#numbers.formatDecimal(e.amount, 1, 'COMMA', 2, 'POINT')}"></td>
+                </tr>
+            </table>
+
+            <p th:if="${#lists.isEmpty(expenses)}">No expenses yet.</p>
         </div>
     </div>
 </div>

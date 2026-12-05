@@ -1,6 +1,7 @@
 package org.hasan.expensetracker.service;
 
 
+import org.hasan.expensetracker.dto.ExpenseForm;
 import org.hasan.expensetracker.exception.ResourceNotFoundException;
 import org.hasan.expensetracker.model.Expense;
 import org.hasan.expensetracker.repository.ExpenseRepository;
@@ -22,8 +23,17 @@ public class ExpenseService {
         return expenseRepository.findAll();
     }
 
-    public void saveExpense(Expense expense) {
-        expenseRepository.save(expense);
+    public Expense createExpense(ExpenseForm form) {
+        Expense expense = new Expense();
+        expense.setDescription(form.description());
+        expense.setAmount(form.amount());
+        return expenseRepository.save(expense);
+    }
+    public Expense updateExpense(Long id, ExpenseForm form) {
+        Expense expense = new Expense();
+        expense.setDescription(form.description());
+        expense.setAmount(form.amount());
+        return expenseRepository.save(expense);
     }
 
     public Expense getExpenseById(Long id) {

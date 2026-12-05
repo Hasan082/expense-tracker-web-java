@@ -1,10 +1,13 @@
 package org.hasan.expensetracker.controller;
 
 
+import jakarta.validation.Valid;
+import org.hasan.expensetracker.dto.ExpenseForm;
 import org.hasan.expensetracker.model.Expense;
 import org.hasan.expensetracker.service.ExpenseService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -34,16 +37,18 @@ public class ExpenseController {
         return "index";
     }
 
-    @GetMapping("/new")
+    @GetMapping("/add-expense")
     public String NewExpense(Model model) {
-        Expense expense = new Expense();
-        model.addAttribute("expense", expense);
+        model.addAttribute("expense", new ExpenseForm(null, null));
         return  "add-expense";
     }
 
-    @PostMapping("/save")
-    public  String SaveExpense(@ModelAttribute("expense") Expense expense) {
-        expenseService.saveExpense(expense);
+    @PostMapping("/save-expense")
+    public  String SaveExpense(@Valid @ModelAttribute("expense") ExpenseForm form, BindingResult result) {
+        if (result.hasErrors()) {
+            return "add-expense";
+        }
+//        expenseService.saveExpense(form);
         return "redirect:/";
     }
 

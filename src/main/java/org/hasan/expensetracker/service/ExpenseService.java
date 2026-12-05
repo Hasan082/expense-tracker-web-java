@@ -1,6 +1,7 @@
 package org.hasan.expensetracker.service;
 
 
+import org.hasan.expensetracker.Exception.ResourceNotFoundException;
 import org.hasan.expensetracker.model.Expense;
 import org.hasan.expensetracker.repository.ExpenseRepository;
 import org.springframework.stereotype.Service;
@@ -26,10 +27,13 @@ public class ExpenseService {
     }
 
     public Expense getExpenseById(Long id) {
-        return expenseRepository.findById(id).orElse(null);
+        return expenseRepository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Expense with id: " + id));
     }
 
     public void deleteExpenseById(Long id) {
+        if (!expenseRepository.existsById(id)) {
+            throw new ResourceNotFoundException("Expense with id: " + id);
+        }
         expenseRepository.deleteById(id);
     }
 

@@ -10,7 +10,6 @@
     <link rel="stylesheet" th:href="@{/styles.css}">
 
     <title>Add Expense</title>
-    <link rel="stylesheet" th:href="@{/styles.css}">
 </head>
 <body>
 <div class="container py-5">
@@ -24,7 +23,7 @@
                 </div>
 
                 <div class="card-body p-4">
-                    <!-- Note: ID is auto-generated on save, so no ID input is needed -->
+                    <!-- ID is auto-generated when saved -->
                     <form th:action="@{/save}" th:object="${expense}" method="post">
 
                         <div class="form-group">

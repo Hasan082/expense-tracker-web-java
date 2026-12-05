@@ -27,7 +27,7 @@
                     <span class="badge badge-light px-3 py-2 mr-3" style="border-radius: 20px; font-size: 0.85rem;">
                         <span th:text="${#lists.size(expenses)}">0</span> items
                     </span>
-                    <a th:href="@{/new}" class="btn btn-light btn-sm font-weight-bold px-3">+ Add Expense</a>
+                    <a th:href="@{/add-expense}" class="btn btn-light btn-sm font-weight-bold px-3">+ Add Expense</a>
                 </div>
             </div>
 
@@ -96,7 +96,7 @@
                     <!-- Empty State -->
                     <div class="text-center py-5 px-3" th:if="${#lists.isEmpty(expenses)}">
                         <p class="text-muted mb-3">No expenses yet.</p>
-                        <a th:href="@{/new}" class="btn btn-primary btn-sm">+ Add First Expense</a>
+                        <a th:href="@{/add-expense}" class="btn btn-primary btn-sm">+ Add First Expense</a>
                     </div>
                 </div>
             </div>

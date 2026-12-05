@@ -20,14 +20,14 @@ import java.util.List;
 @Controller
 public class ExpenseController {
 
-    public ExpenseService expenseService;
+    private final ExpenseService expenseService;
 
     public ExpenseController(ExpenseService expenseService) {
         this.expenseService = expenseService;
     }
 
     @GetMapping("/")
-    public String ViewHome(Model model) {
+    public String viewHome(Model model) {
         List<Expense> expenses = expenseService.getAllExpenses();
         BigDecimal totalExpense = expenses.stream()
                 .map(e -> e.getAmount() != null ? e.getAmount() : BigDecimal.ZERO)
@@ -38,38 +38,48 @@ public class ExpenseController {
     }
 
     @GetMapping("/add-expense")
-    public String NewExpense(Model model) {
+    public String newExpense(Model model) {
         model.addAttribute("expense", new ExpenseForm(null, null));
-        return  "add-expense";
+        return "add-expense";
     }
 
     @PostMapping("/save-expense")
-    public  String SaveExpense(@Valid @ModelAttribute("expense") ExpenseForm form, BindingResult result) {
+    public String saveExpense(@Valid @ModelAttribute("expense") ExpenseForm form, BindingResult result) {
         if (result.hasErrors()) {
             return "add-expense";
         }
-//        expenseService.saveExpense(form);
+        expenseService.createExpense(form);
         return "redirect:/";
     }
 
     @GetMapping("/edit-expense/{id}")
-    public String  EditExpensePage(@PathVariable("id") long id, Model model) {
+    public String editExpensePage(@PathVariable("id") long id, Model model) {
         Expense expense = expenseService.getExpenseById(id);
-        model.addAttribute("expense", expense);
-        return  "edit-expense";
+        model.addAttribute("expense", new ExpenseForm(expense.getDescription(), expense.getAmount()));
+        model.addAttribute("expenseId", id);
+        return "edit-expense";
     }
 
     @PostMapping("/update-expense/{id}")
-    public String UpdateExpensePage(@PathVariable("id") long id, @ModelAttribute("expense") Expense expense) {
-        Expense existingExpense = expenseService.getExpenseById(id);
-        existingExpense.setAmount(expense.getAmount());
-        existingExpense.setDescription(expense.getDescription());
-        expenseService.saveExpense(existingExpense);
+    public String updateExpensePage(
+            @PathVariable("id")
+            Long id,
+            @Valid
+            @ModelAttribute("expense")
+            ExpenseForm form,
+            BindingResult result,
+            Model model
+    ) {
+        if  (result.hasErrors()) {
+            model.addAttribute("expenseId", id);
+            return "edit-expense";
+        }
+        expenseService.updateExpense(id, form);
         return "redirect:/";
     }
 
     @PostMapping("/delete-expense/{id}")
-    public String DeleteExpensePage(@PathVariable("id") long id, Model model) {
+    public String deleteExpensePage(@PathVariable("id") Long id) {
         expenseService.deleteExpenseById(id);
         return "redirect:/";
     }

@@ -25,7 +25,7 @@
 
                 <div class="card-body p-4">
                     <!-- Note: ID is auto-generated on save, so no ID input is needed -->
-                    <form th:action="@{/}" th:object="${expense}" method="post">
+                    <form th:action="@{/save}" th:object="${expense}" method="post">
 
                         <div class="form-group">
                             <label for="description" class="font-weight-bold">Description</label>

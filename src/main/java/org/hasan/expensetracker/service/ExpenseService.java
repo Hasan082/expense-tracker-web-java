@@ -1,7 +1,7 @@
 package org.hasan.expensetracker.service;
 
 
-import org.hasan.expensetracker.Exception.ResourceNotFoundException;
+import org.hasan.expensetracker.exception.ResourceNotFoundException;
 import org.hasan.expensetracker.model.Expense;
 import org.hasan.expensetracker.repository.ExpenseRepository;
 import org.springframework.stereotype.Service;

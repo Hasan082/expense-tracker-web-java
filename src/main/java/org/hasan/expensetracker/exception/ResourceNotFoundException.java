@@ -1,4 +1,4 @@
-package org.hasan.expensetracker.Exception;
+package org.hasan.expensetracker.exception;
 
 
 import org.springframework.http.HttpStatus;

@@ -2,18 +2,21 @@ body {
     background-color: #f4f6f9;
     color: #212529;
 }
+
 .expense-card {
     border: none;
     border-radius: 12px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
     overflow: hidden;
 }
+
 .summary-banner {
     background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
     color: #ffffff;
     border-radius: 12px;
     box-shadow: 0 4px 14px rgba(30, 60, 114, 0.2);
 }
+
 .table thead th {
     background-color: #f8f9fa;
     color: #495057;
@@ -23,13 +26,33 @@ body {
     border-top: none;
     border-bottom: 2px solid #e9ecef;
 }
+
 .table tbody tr {
     transition: background-color 0.15s ease;
 }
+
 .table tbody tr:hover {
     background-color: #f1f5f9;
 }
+
 .amount-col {
     font-variant-numeric: tabular-nums;
     font-weight: 600;
+}
+
+.form-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.card-header-custom {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: #ffffff;
+    padding: 1.25rem 1.5rem;
+}
+
+.custom-btn-bg{
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
 }

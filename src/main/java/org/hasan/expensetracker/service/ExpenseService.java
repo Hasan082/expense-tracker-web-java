@@ -29,6 +29,8 @@ public class ExpenseService {
         Expense expense = new Expense();
         expense.setDescription(form.description());
         expense.setAmount(form.amount());
+        expense.setCategory(form.category());
+        expense.setDate(form.date());
         return expenseRepository.save(expense);
     }
 
@@ -37,6 +39,8 @@ public class ExpenseService {
         Expense expense = getExpenseById(id);
         expense.setDescription(form.description());
         expense.setAmount(form.amount());
+        expense.setCategory(form.category());
+        expense.setDate(form.date());
         return expenseRepository.save(expense);
     }
 

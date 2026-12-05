@@ -2,6 +2,7 @@ package org.hasan.expensetracker.controller;
 
 import org.hasan.expensetracker.dto.ExpenseForm;
 import org.hasan.expensetracker.exception.ResourceNotFoundException;
+import org.hasan.expensetracker.model.Category;
 import org.hasan.expensetracker.model.Expense;
 import org.hasan.expensetracker.service.ExpenseService;
 import org.junit.jupiter.api.Test;
@@ -11,6 +12,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
@@ -40,6 +42,8 @@ class ExpenseControllerTest {
         Expense expense = new Expense();
         expense.setDescription("Lunch");
         expense.setAmount(new BigDecimal("12.50"));
+        expense.setCategory(Category.FOOD);
+        expense.setDate(LocalDate.of(2026, 1, 15));
         when(expenseService.getAllExpenses()).thenReturn(List.of(expense));
 
         mockMvc.perform(get("/"))
@@ -60,7 +64,9 @@ class ExpenseControllerTest {
     void save_validForm_createsAndRedirects() throws Exception {
         mockMvc.perform(post("/save-expense")
                         .param("description", "Lunch")
-                        .param("amount", "12.50"))
+                        .param("amount", "12.50")
+                        .param("category", "FOOD")
+                        .param("date", "2026-01-15"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/"));
 
@@ -71,7 +77,9 @@ class ExpenseControllerTest {
     void save_blankDescription_showsErrorAndDoesNotSave() throws Exception {
         mockMvc.perform(post("/save-expense")
                         .param("description", "  ")
-                        .param("amount", "12.50"))
+                        .param("amount", "12.50")
+                        .param("category", "FOOD")
+                        .param("date", "2026-01-15"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("add-expense"))
                 .andExpect(model().attributeHasFieldErrors("expense", "description"));
@@ -83,7 +91,9 @@ class ExpenseControllerTest {
     void save_zeroAmount_showsErrorAndDoesNotSave() throws Exception {
         mockMvc.perform(post("/save-expense")
                         .param("description", "Lunch")
-                        .param("amount", "0"))
+                        .param("amount", "0")
+                        .param("category", "FOOD")
+                        .param("date", "2026-01-15"))
                 .andExpect(view().name("add-expense"))
                 .andExpect(model().attributeHasFieldErrors("expense", "amount"));
 
@@ -94,9 +104,46 @@ class ExpenseControllerTest {
     void save_tooManyDecimals_showsError() throws Exception {
         mockMvc.perform(post("/save-expense")
                         .param("description", "Lunch")
-                        .param("amount", "12.345"))
+                        .param("amount", "12.345")
+                        .param("category", "FOOD")
+                        .param("date", "2026-01-15"))
                 .andExpect(view().name("add-expense"))
                 .andExpect(model().attributeHasFieldErrors("expense", "amount"));
+    }
+
+    @Test
+    void save_missingCategory_showsError() throws Exception {
+        mockMvc.perform(post("/save-expense")
+                        .param("description", "Lunch")
+                        .param("amount", "12.50")
+                        .param("date", "2026-01-15"))
+                .andExpect(view().name("add-expense"))
+                .andExpect(model().attributeHasFieldErrors("expense", "category"));
+
+        verify(expenseService, never()).createExpense(any());
+    }
+
+    @Test
+    void save_futureDate_showsError() throws Exception {
+        mockMvc.perform(post("/save-expense")
+                        .param("description", "Lunch")
+                        .param("amount", "12.50")
+                        .param("category", "FOOD")
+                        .param("date", LocalDate.now().plusDays(2).toString()))
+                .andExpect(view().name("add-expense"))
+                .andExpect(model().attributeHasFieldErrors("expense", "date"));
+
+        verify(expenseService, never()).createExpense(any());
+    }
+
+    @Test
+    void save_missingDate_showsError() throws Exception {
+        mockMvc.perform(post("/save-expense")
+                        .param("description", "Lunch")
+                        .param("amount", "12.50")
+                        .param("category", "FOOD"))
+                .andExpect(view().name("add-expense"))
+                .andExpect(model().attributeHasFieldErrors("expense", "date"));
     }
 
     @Test
@@ -104,12 +151,14 @@ class ExpenseControllerTest {
         Expense expense = new Expense();
         expense.setDescription("Lunch");
         expense.setAmount(new BigDecimal("12.50"));
+        expense.setCategory(Category.FOOD);
+        expense.setDate(LocalDate.of(2026, 1, 15));
         when(expenseService.getExpenseById(1L)).thenReturn(expense);
 
         mockMvc.perform(get("/edit-expense/1"))
                 .andExpect(status().isOk())
                 .andExpect(view().name("edit-expense"))
-                .andExpect(model().attribute("expense", new ExpenseForm("Lunch", new BigDecimal("12.50"))))
+                .andExpect(model().attribute("expense", new ExpenseForm("Lunch", new BigDecimal("12.50"), Category.FOOD, LocalDate.of(2026, 1, 15))))
                 .andExpect(model().attribute("expenseId", 1L));
     }
 
@@ -126,7 +175,9 @@ class ExpenseControllerTest {
     void update_validForm_updatesAndRedirects() throws Exception {
         mockMvc.perform(post("/update-expense/1")
                         .param("description", "Dinner")
-                        .param("amount", "20.00"))
+                        .param("amount", "20.00")
+                        .param("category", "FOOD")
+                        .param("date", "2026-01-15"))
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("/"));
 
@@ -137,7 +188,9 @@ class ExpenseControllerTest {
     void update_invalidForm_showsEditPageWithId() throws Exception {
         mockMvc.perform(post("/update-expense/1")
                         .param("description", "")
-                        .param("amount", "20.00"))
+                        .param("amount", "20.00")
+                        .param("category", "FOOD")
+                        .param("date", "2026-01-15"))
                 .andExpect(view().name("edit-expense"))
                 .andExpect(model().attribute("expenseId", 1L))
                 .andExpect(model().attributeHasFieldErrors("expense", "description"));
@@ -152,7 +205,9 @@ class ExpenseControllerTest {
 
         mockMvc.perform(post("/update-expense/9999")
                         .param("description", "Dinner")
-                        .param("amount", "20.00"))
+                        .param("amount", "20.00")
+                        .param("category", "FOOD")
+                        .param("date", "2026-01-15"))
                 .andExpect(status().isNotFound());
     }
 

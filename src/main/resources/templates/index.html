@@ -40,6 +40,8 @@
                             <tr>
                                 <th class="py-3 pl-4" style="width: 60px;">#</th>
                                 <th class="py-3">Description</th>
+                                <th class="py-3" style="width: 120px;">Date</th>
+                                <th class="py-3" style="width: 140px;">Category</th>
                                 <th class="py-3 text-right" style="width: 160px;">Amount</th>
                                 <th class="py-3 pr-4 text-center" style="width: 120px;">Action</th>
                             </tr>
@@ -48,6 +50,8 @@
                             <tr th:each="e, iterStat : ${expenses}">
                                 <td class="py-3 pl-4 text-muted" th:text="${iterStat.count}">1</td>
                                 <td class="py-3" th:text="${e.description}">Sample item</td>
+                                <td class="py-3 text-nowrap" th:text="${e.date}">2026-01-01</td>
+                                <td class="py-3"><span class="badge badge-secondary" th:text="${e.category.label}">Food</span></td>
                                 <td class="py-3 text-right amount-col text-dark"
                                     th:text="${#numbers.formatDecimal(e.amount, 1, 'COMMA', 2, 'POINT')}">0.00
                                 </td>
@@ -83,7 +87,7 @@
                             </tbody>
                             <tfoot>
                             <tr class="bg-light">
-                                <td colspan="2" class="py-3 pl-4 font-weight-bold text-secondary">Total</td>
+                                <td colspan="4" class="py-3 pl-4 font-weight-bold text-secondary">Total</td>
                                 <td class="py-3 text-right font-weight-bold text-primary amount-col"
                                     th:text="${#numbers.formatDecimal(totalExpense, 1, 'COMMA', 2, 'POINT')}">0.00
                                 </td>

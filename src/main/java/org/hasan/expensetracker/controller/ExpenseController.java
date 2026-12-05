@@ -57,7 +57,7 @@ public class ExpenseController {
     @PostMapping("/update-expense/{id}")
     public String UpdateExpensePage(@PathVariable("id") long id, @ModelAttribute("expense") Expense expense) {
         Expense existingExpense = expenseService.getExpenseById(id);
-        existingExpense.setAmount(existingExpense.getAmount());
+        existingExpense.setAmount(expense.getAmount());
         existingExpense.setDescription(existingExpense.getDescription());
         expenseService.saveExpense(existingExpense);
         return "redirect:/";

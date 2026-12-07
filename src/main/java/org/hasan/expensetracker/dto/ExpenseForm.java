@@ -3,6 +3,7 @@ package org.hasan.expensetracker.dto;
 import jakarta.validation.constraints.*;
 
 import org.hasan.expensetracker.model.Category;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -20,6 +21,7 @@ public record ExpenseForm(
         @NotNull(message = "Category is required")
         Category category,
 
+        @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
         @NotNull(message = "Date is required")
         @PastOrPresent(message = "Date cannot be in the future")
         LocalDate date

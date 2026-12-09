@@ -18,7 +18,6 @@ Tracking expenses in notes or chat is slow and hard to total. This app gives one
 - [ ] Form validation with clear error messages
 
 
-
 ## Tech stack
 
 | Part | Choice |
@@ -75,8 +74,6 @@ Open:
 
 - App: http://localhost:8080/expenses
 - H2 console: http://localhost:8080/h2-console (JDBC URL: `jdbc:h2:mem:expensedb`)
-
-Data is stored in memory and is lost when the app stops.
 
 ## Run tests
 

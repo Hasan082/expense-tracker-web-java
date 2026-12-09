@@ -17,7 +17,7 @@ Tracking expenses in notes or chat is slow and hard to total. This app gives one
 - [ ] Summary page: total per category and total per month
 - [ ] Form validation with clear error messages
 
-Tick each box only when the feature works and has a test.
+
 
 ## Tech stack
 
